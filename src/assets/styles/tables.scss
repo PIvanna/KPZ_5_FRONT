@@ -1,0 +1,115 @@
+// Tables SCSS
+
+// Base table styles
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: $spacing-md;
+  background-color: $bg-white;
+}
+
+// Table header styles
+thead {
+  background-color: $bg-light;
+  
+  th {
+    padding: $spacing-md;
+    text-align: left;
+    font-weight: 600;
+    color: $text-primary;
+    border-bottom: 2px solid $secondary-color;
+  }
+}
+
+// Table body styles
+tbody {
+  tr {
+    border-bottom: 1px solid #dee2e6;
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: $bg-light;
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  td {
+    padding: $spacing-md;
+    color: $text-primary;
+  }
+}
+
+// Striped table
+.table-striped {
+  tbody tr:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+}
+
+// Bordered table
+.table-bordered {
+  border: 1px solid #dee2e6;
+  
+  th,
+  td {
+    border: 1px solid #dee2e6;
+  }
+}
+
+// Hoverable table
+.table-hover {
+  tbody tr {
+    cursor: pointer;
+    
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+    }
+  }
+}
+
+// Responsive table wrapper
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Compact table
+.table-sm {
+  th,
+  td {
+    padding: $spacing-sm;
+  }
+}
+
+// Table with dark theme
+.table-dark {
+  background-color: $bg-dark;
+  color: white;
+  
+  thead {
+    background-color: darken($bg-dark, 5%);
+    
+    th {
+      color: white;
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+  
+  tbody {
+    tr {
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+      
+      &:hover {
+        background-color: lighten($bg-dark, 5%);
+      }
+    }
+    
+    td {
+      color: white;
+    }
+  }
+}
+

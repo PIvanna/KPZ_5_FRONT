@@ -1,0 +1,11 @@
+<nav class="breadcrumbs" *ngIf="breadcrumbs.length > 0">
+  <ol class="breadcrumb-list">
+    <li *ngFor="let item of breadcrumbs; let last = last" class="breadcrumb-item">
+      <a *ngIf="!last && item.route" [routerLink]="item.route" class="breadcrumb-link">
+        {{ item.label }}
+      </a>
+      <span *ngIf="last" class="breadcrumb-current">{{ item.label }}</span>
+      <span *ngIf="!last" class="breadcrumb-separator">/</span>
+    </li>
+  </ol>
+</nav>

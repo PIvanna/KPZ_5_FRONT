@@ -1,0 +1,92 @@
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.1s;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.btn-primary {
+    background: #2196F3;
+    color: white;
+
+    &:hover {
+      background: #1976D2;
+    }
+  }
+
+  &.btn-secondary {
+    background: #757575;
+    color: white;
+
+    &:hover {
+      background: #616161;
+    }
+  }
+
+  &.btn-success {
+    background: #4CAF50;
+    color: white;
+
+    &:hover {
+      background: #45a049;
+    }
+  }
+
+  &.btn-warning {
+    background: #FF9800;
+    color: white;
+
+    &:hover {
+      background: #F57C00;
+    }
+  }
+
+  &.btn-danger {
+    background: #F44336;
+    color: white;
+
+    &:hover {
+      background: #D32F2F;
+    }
+  }
+
+  &.btn-info {
+    background: #00BCD4;
+    color: white;
+
+    &:hover {
+      background: #0097A7;
+    }
+  }
+
+  &.btn-search {
+    background: #2196F3;
+    color: white;
+  }
+
+  &.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+

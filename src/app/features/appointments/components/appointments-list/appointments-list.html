@@ -1,0 +1,66 @@
+<div class="appointments-list">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+  
+  <div class="header">
+    <h1>Список записів на прийом</h1>
+    <a routerLink="/appointments/new" class="btn btn-primary">Створити запис</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Завантаження...</div>
+
+  <div *ngIf="!loading && appointments.length === 0" class="no-data">
+    Записів не знайдено
+  </div>
+
+  <div class="appointments-table" *ngIf="!loading && appointments.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Лікар</th>
+          <th>Дата та час</th>
+          <th>Статус</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appointment of appointments">
+          <td>{{ appointment.doctorFullName }}</td>
+          <td>{{ appointment.appointmentTime | date:'medium' }}</td>
+          <td>
+            <span [class]="'status-badge ' + getStatusClass(appointment.status)">
+              {{ getStatusText(appointment.status) }}
+            </span>
+          </td>
+          <td class="actions">
+            <a
+              [routerLink]="['/appointments', appointment.id]"
+              class="btn btn-info btn-sm"
+            >
+              Деталі
+            </a>
+            <button
+              *ngIf="appointment.status === AppointmentStatus.Scheduled"
+              (click)="updateStatus(appointment.id, AppointmentStatus.Completed)"
+              class="btn btn-success btn-sm"
+            >
+              Завершити
+            </button>
+            <button
+              *ngIf="appointment.status === AppointmentStatus.Scheduled"
+              (click)="updateStatus(appointment.id, AppointmentStatus.Cancelled)"
+              class="btn btn-warning btn-sm"
+            >
+              Скасувати
+            </button>
+            <button
+              (click)="deleteAppointment(appointment.id)"
+              class="btn btn-danger btn-sm"
+            >
+              Видалити
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

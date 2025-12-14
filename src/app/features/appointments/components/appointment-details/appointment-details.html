@@ -1,0 +1,64 @@
+<div class="appointment-details">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+  
+  <div *ngIf="loading" class="loading">Завантаження...</div>
+
+  <div *ngIf="!loading && appointment" class="appointment-card">
+    <div class="appointment-header">
+      <a routerLink="/appointments" class="back-link">← Назад до списку</a>
+      <h1>Деталі запису</h1>
+    </div>
+
+    <div class="appointment-content">
+      <div class="info-item">
+        <strong>ID запису:</strong>
+        <span>{{ appointment.id }}</span>
+      </div>
+
+      <div class="info-item">
+        <strong>Лікар:</strong>
+        <span>
+          <a [routerLink]="['/doctors', appointment.doctorId]">
+            {{ appointment.doctorFullName }}
+          </a>
+        </span>
+      </div>
+
+      <div class="info-item">
+        <strong>Дата та час прийому:</strong>
+        <span>{{ formatDate(appointment.appointmentTime) }}</span>
+      </div>
+
+      <div class="info-item">
+        <strong>Статус:</strong>
+        <span [class]="getStatusClass(appointment.status)">
+          {{ getStatusText(appointment.status) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="appointment-actions">
+      <div class="status-actions" *ngIf="appointment.status === AppointmentStatus.Scheduled">
+        <button 
+          (click)="updateStatus(AppointmentStatus.Completed)" 
+          class="btn btn-success">
+          Позначити як завершено
+        </button>
+        <button 
+          (click)="updateStatus(AppointmentStatus.Cancelled)" 
+          class="btn btn-warning">
+          Скасувати
+        </button>
+      </div>
+      <button 
+        (click)="deleteAppointment()" 
+        class="btn btn-danger">
+        Видалити запис
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !appointment" class="no-data">
+    Запис не знайдено
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<div class="doctor-details">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+
+  <!-- Debug info -->
+  <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px;">
+    Debug: loading={{ loading }}, doctor={{ doctor ? 'exists' : 'null' }}
+  </div>
+
+  <div *ngIf="loading" class="loading">Завантаження...</div>
+
+  <div *ngIf="!loading && doctor" class="doctor-card">
+    <div class="doctor-header">
+      <a routerLink="/doctors" class="back-link">← Назад до списку</a>
+      <h1>{{ doctor.fullName }}</h1>
+    </div>
+
+    <div class="doctor-content">
+      <div class="doctor-photo" *ngIf="doctor.photoUrl">
+        <img [src]="doctor.photoUrl" [alt]="doctor.fullName" />
+      </div>
+
+      <div class="doctor-info">
+        <div class="info-item">
+          <strong>Спеціалізація:</strong>
+          <span>{{ doctor.specialization }}</span>
+        </div>
+
+        <div class="info-item">
+          <strong>Рейтинг:</strong>
+          <span>{{ doctor.rating }}/5</span>
+        </div>
+
+        <div class="info-item">
+          <strong>Вартість консультації:</strong>
+          <span>{{ doctor.consultationFee }} грн</span>
+        </div>
+
+        <div class="info-item" *ngIf="doctor.email">
+          <strong>Email:</strong>
+          <span>{{ doctor.email }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-actions">
+      <a [routerLink]="['/doctors', doctor.id, 'edit']" class="btn btn-warning">Редагувати</a>
+      <a routerLink="/appointments/new" [queryParams]="{doctorId: doctor.id}" class="btn btn-primary">
+        Записатися на прийом
+      </a>
+    </div>
+
+    <div class="appointments-section">
+      <h2>Записи на прийом</h2>
+      <div *ngIf="appointmentsLoading" class="loading">Завантаження записів...</div>
+      <div *ngIf="!appointmentsLoading && appointments.length === 0" class="no-data">
+        Записів не знайдено
+      </div>
+      <div *ngIf="!appointmentsLoading && appointments.length > 0" class="appointments-list">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата та час</th>
+              <th>Статус</th>
+              <th>Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let appointment of appointments">
+              <td>{{ formatDate(appointment.appointmentTime) }}</td>
+              <td>
+                <span [class]="'status-badge ' + getStatusClass(appointment.status)">
+                  {{ getStatusText(appointment.status) }}
+                </span>
+              </td>
+              <td class="actions">
+                <a
+                  [routerLink]="['/appointments', appointment.id]"
+                  class="btn btn-info btn-sm"
+                >
+                  Деталі
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !doctor" class="no-data">
+    Лікаря не знайдено
+  </div>
+</div>

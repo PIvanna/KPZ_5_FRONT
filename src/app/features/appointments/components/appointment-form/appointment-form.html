@@ -1,0 +1,50 @@
+<div class="appointment-form">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+  
+  <h1>Створити запис на прийом</h1>
+
+  <!-- Debug info -->
+  <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px;">
+    Debug: loading={{ loading }}, doctors.length={{ doctors.length }}
+  </div>
+
+  <div *ngIf="loading && doctors.length === 0" class="loading">Завантаження...</div>
+
+  <form (ngSubmit)="onSubmit()" *ngIf="!loading">
+    <div class="form-group">
+      <label for="doctorId">Лікар *</label>
+      <select
+        id="doctorId"
+        [(ngModel)]="selectedDoctorId"
+        (change)="onDoctorChange()"
+        name="doctorId"
+        required
+        class="form-control"
+      >
+        <option value="">Оберіть лікаря</option>
+        <option *ngFor="let doctor of doctors" [value]="doctor.id">
+          {{ doctor.fullName }} - {{ doctor.specialization }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="appointmentTime">Дата та час прийому *</label>
+      <input
+        type="datetime-local"
+        id="appointmentTime"
+        [(ngModel)]="appointment.AppointmentTime"
+        name="appointmentTime"
+        required
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        Створити запис
+      </button>
+      <button type="button" (click)="cancel()" class="btn btn-secondary">Скасувати</button>
+    </div>
+  </form>
+</div>

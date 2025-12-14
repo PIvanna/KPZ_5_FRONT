@@ -1,0 +1,95 @@
+<div class="doctor-form">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+  
+  <h1>{{ isEditMode ? 'Редагувати лікаря' : 'Створити нового лікаря' }}</h1>
+
+  <!-- Debug info -->
+  <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px;">
+    Debug: loading={{ loading }}, isEditMode={{ isEditMode }}, doctorId={{ doctorId }}
+  </div>
+
+  <form (ngSubmit)="onSubmit()" *ngIf="!loading">
+    <div class="form-group">
+      <label for="fullName">Повне ім'я *</label>
+      <input
+        type="text"
+        id="fullName"
+        [(ngModel)]="doctor.FullName"
+        name="fullName"
+        required
+        minlength="3"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="specialization">Спеціалізація *</label>
+      <input
+        type="text"
+        id="specialization"
+        [(ngModel)]="doctor.Specialization"
+        name="specialization"
+        required
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="rating">Рейтинг (0-5)</label>
+      <input
+        type="number"
+        id="rating"
+        [(ngModel)]="doctor.Rating"
+        name="rating"
+        min="0"
+        max="5"
+        step="0.1"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="consultationFee">Вартість консультації (грн)</label>
+      <input
+        type="number"
+        id="consultationFee"
+        [(ngModel)]="doctor.ConsultationFee"
+        name="consultationFee"
+        min="0"
+        step="0.01"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        [(ngModel)]="doctor.Email"
+        name="email"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="photoUrl">URL фото</label>
+      <input
+        type="url"
+        id="photoUrl"
+        [(ngModel)]="doctor.PhotoUrl"
+        name="photoUrl"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Оновити' : 'Створити' }}
+      </button>
+      <button type="button" (click)="cancel()" class="btn btn-secondary">Скасувати</button>
+    </div>
+  </form>
+
+  <div *ngIf="loading" class="loading">Завантаження...</div>
+</div>

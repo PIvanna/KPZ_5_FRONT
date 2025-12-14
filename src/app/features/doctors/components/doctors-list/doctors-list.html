@@ -1,0 +1,58 @@
+<div class="doctors-list">
+  <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+  
+  <div class="header">
+    <h1>Список лікарів</h1>
+    <a routerLink="/doctors/new" class="btn btn-primary">Додати лікаря</a>
+  </div>
+
+  <div class="search-section">
+    <div class="search-fields">
+      <input
+        type="text"
+        [(ngModel)]="searchName"
+        placeholder="Пошук за ім'ям"
+        class="search-input"
+      />
+      <input
+        type="text"
+        [(ngModel)]="searchSpecialization"
+        placeholder="Пошук за спеціалізацією"
+        class="search-input"
+      />
+      <button (click)="search()" class="btn btn-search">Пошук</button>
+      <button (click)="clearSearch()" class="btn btn-secondary">Очистити</button>
+    </div>
+  </div>
+
+  <!-- Debug info -->
+  <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; font-size: 12px;">
+    Debug: loading={{ loading }}, doctors.length={{ doctors.length }}
+  </div>
+
+  <div *ngIf="loading" class="loading">Завантаження...</div>
+
+  <div *ngIf="!loading && doctors.length === 0" class="no-data">
+    Лікарів не знайдено
+  </div>
+
+  <div *ngIf="!loading && doctors.length > 0" class="doctors-grid">
+    <div *ngFor="let doctor of doctors; trackBy: trackByDoctorId" class="doctor-card">
+      <div class="doctor-photo" *ngIf="doctor.photoUrl">
+        <img [src]="doctor.photoUrl" [alt]="doctor.fullName" />
+      </div>
+      <div class="doctor-info">
+        <h3>{{ doctor.fullName }}</h3>
+        <p class="specialization">{{ doctor.specialization }}</p>
+        <p class="rating">Рейтинг: {{ doctor.rating }}/5</p>
+        <p class="fee">Вартість консультації: {{ doctor.consultationFee }} грн</p>
+        <p class="email" *ngIf="doctor.email">{{ doctor.email }}</p>
+      </div>
+      <div class="doctor-actions">
+        <a [routerLink]="['/doctors', doctor.id]" class="btn btn-info">Деталі</a>
+        <a [routerLink]="['/doctors', doctor.id, 'edit']" class="btn btn-warning">Редагувати</a>
+        <button (click)="deleteDoctor(doctor.id)" class="btn btn-danger">Видалити</button>
+      </div>
+    </div>
+  </div>
+</div>

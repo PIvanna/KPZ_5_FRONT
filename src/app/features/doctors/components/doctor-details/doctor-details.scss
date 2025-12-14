@@ -1,0 +1,83 @@
+.doctor-details {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+
+  .loading, .no-data {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+  }
+
+  .doctor-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .doctor-header {
+      margin-bottom: 30px;
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        color: #2196F3;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      h1 {
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    .doctor-content {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 30px;
+
+      .doctor-photo {
+        img {
+          width: 200px;
+          height: 200px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+
+      .doctor-info {
+        flex: 1;
+
+        .info-item {
+          margin-bottom: 15px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid #eee;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          strong {
+            display: inline-block;
+            width: 200px;
+            color: #666;
+          }
+
+          span {
+            color: #333;
+          }
+        }
+      }
+    }
+
+    .doctor-actions {
+      display: flex;
+      gap: 10px;
+    }
+  }
+}
+

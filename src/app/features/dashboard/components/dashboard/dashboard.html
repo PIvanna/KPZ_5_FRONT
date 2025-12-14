@@ -1,0 +1,44 @@
+<div class="dashboard">
+  <h1>Панель управління</h1>
+
+  <div *ngIf="loading" class="loading">Завантаження статистики...</div>
+
+  <div *ngIf="!loading && stats" class="stats-grid">
+    <div class="stat-card">
+      <h2>Всього лікарів</h2>
+      <p class="stat-value">{{ stats.totalDoctors }}</p>
+      <a routerLink="/doctors" class="stat-link">Переглянути лікарів →</a>
+    </div>
+
+    <div class="stat-card">
+      <h2>Всього записів</h2>
+      <p class="stat-value">{{ stats.totalAppointments }}</p>
+      <a routerLink="/appointments" class="stat-link">Переглянути записи →</a>
+    </div>
+
+    <div class="stat-card">
+      <h2>Заплановано</h2>
+      <p class="stat-value">{{ stats.scheduledAppointments }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>Завершено</h2>
+      <p class="stat-value">{{ stats.completedAppointments }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>Скасовано</h2>
+      <p class="stat-value">{{ stats.cancelledAppointments }}</p>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Швидкі дії</h2>
+    <div class="actions-grid">
+      <a routerLink="/doctors/new" class="action-btn">Додати лікаря</a>
+      <a routerLink="/appointments/new" class="action-btn">Створити запис</a>
+      <a routerLink="/doctors" class="action-btn">Список лікарів</a>
+      <a routerLink="/appointments" class="action-btn">Список записів</a>
+    </div>
+  </div>
+</div>
